@@ -1,0 +1,185 @@
+/* Custom Bullet Points and Highlighting Snippet */
+/* Inspired by legal jurisdiction notes styling */
+
+/* ===== CUSTOM BULLET POINTS ===== */
+
+/* Style for unordered lists */
+.markdown-preview-view ul,
+.markdown-source-view.mod-cm6 .cm-content ul {
+  list-style: none;
+  position: relative;
+}
+
+/* Custom bullet point - empty circle */
+.markdown-preview-view ul > li::before {
+  content: '○';
+  position: absolute;
+  left: -1.5em;
+  color: var(--text-muted);
+  font-size: 1.1em;
+  font-weight: 300;
+}
+
+/* Filled circle for certain items (add class .filled-bullet) */
+.markdown-preview-view ul > li.filled-bullet::before {
+  content: '●';
+}
+
+/* Connecting lines between nested items */
+.markdown-preview-view ul > li {
+  position: relative;
+  padding-left: 0.5em;
+  margin-left: 1.5em;
+}
+
+/* Vertical line for parent items with children */
+.markdown-preview-view ul > li:has(ul)::after {
+  content: '';
+  position: absolute;
+  left: -0.75em;
+  top: 1.5em;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--text-faint);
+}
+
+/* Horizontal connecting line */
+.markdown-preview-view ul ul > li::after {
+  content: '';
+  position: absolute;
+  left: -1.5em;
+  top: 0.7em;
+  width: 1em;
+  height: 2px;
+  background-color: var(--text-faint);
+}
+
+/* Nested list styling */
+.markdown-preview-view ul ul {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  border-left: 2px solid var(--text-faint);
+  padding-left: 1em;
+}
+
+/* ===== HIGHLIGHTING STYLES ===== */
+
+/* Method 1: Using ==highlight== syntax */
+.markdown-preview-view mark {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-normal);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  border-bottom: 2px solid var(--text-accent);
+  font-weight: 500;
+}
+
+/* Method 2: Using <mark> tags for custom highlighting */
+.markdown-preview-view mark.key-term {
+  background-color: rgba(100, 100, 150, 0.2);
+  color: var(--text-normal);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border-bottom: 2px solid rgba(150, 150, 200, 0.6);
+  font-weight: 500;
+}
+
+/* Method 3: Box-style highlighting */
+.markdown-preview-view mark.boxed {
+  background-color: rgba(80, 80, 120, 0.3);
+  color: var(--text-normal);
+  padding: 0.2em 0.5em;
+  border: 1px solid rgba(150, 150, 200, 0.5);
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* ===== READING MODE SPECIFIC ===== */
+
+/* Improve readability in dark theme */
+.theme-dark .markdown-preview-view ul > li::before {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.theme-dark .markdown-preview-view ul ul {
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.theme-dark .markdown-preview-view mark {
+  background-color: rgba(100, 100, 150, 0.25);
+  border-bottom-color: rgba(150, 180, 255, 0.7);
+}
+
+/* ===== LIVE PREVIEW MODE ===== */
+
+/* Custom bullets in editing mode */
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul {
+  color: transparent;
+  position: relative;
+}
+
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul::before {
+  content: '○';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+/* Highlighting in editing mode */
+.cm-s-obsidian span.cm-highlight {
+  background-color: rgba(100, 100, 150, 0.25);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  border-bottom: 2px solid rgba(150, 180, 255, 0.7);
+}
+
+/* ===== ALTERNATIVE BULLET STYLES ===== */
+
+/* Add these classes to list items for different styles */
+
+/* Square bullet */
+.markdown-preview-view ul > li.square-bullet::before {
+  content: '▢';
+}
+
+/* Diamond bullet */
+.markdown-preview-view ul > li.diamond-bullet::before {
+  content: '◇';
+}
+
+/* Arrow bullet */
+.markdown-preview-view ul > li.arrow-bullet::before {
+  content: '→';
+}
+
+/* Bell icon (for alerts/important notes) */
+.markdown-preview-view ul > li.alert-bullet::before {
+  content: '🔔';
+}
+
+/* Checkmark bullet */
+.markdown-preview-view ul > li.check-bullet::before {
+  content: '✓';
+  color: var(--text-success);
+}
+
+/* ===== ADDITIONAL FORMATTING ===== */
+
+/* Emphasize nested important points */
+.markdown-preview-view ul ul > li > strong:first-child {
+  color: var(--text-accent);
+}
+
+/* Style for definitions or key concepts */
+.markdown-preview-view .definition {
+  padding: 0.5em 1em;
+  background-color: rgba(100, 100, 150, 0.15);
+  border-left: 3px solid var(--text-accent);
+  margin: 0.5em 0;
+  border-radius: 3px;
+}
+
+/* Indent sub-sections properly */
+.markdown-preview-view ul ul ul {
+  margin-left: 1em;
+}
